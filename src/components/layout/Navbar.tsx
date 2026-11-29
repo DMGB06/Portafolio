@@ -10,6 +10,7 @@ import { DEFAULT_LOCALE, getDictionary, useTranslations } from "@/i18n";
 const NAV_LINKS = [
   { href: "/", key: "home" as const },
   { href: "/projects", key: "projects" as const },
+  { href: "/experience", key: "experience" as const },
   { href: "/about-me", key: "aboutMe" as const },
   { href: "/contact-me", key: "contacts" as const },
 ];
@@ -36,7 +37,7 @@ export default function Navbar() {
             Denilson
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-4 lg:gap-8">
             {NAV_LINKS.map(({ href, key }) => (
               <Link key={href} href={href} className={linkClassName}>
                 <span className="text-secondary" aria-hidden>#</span>

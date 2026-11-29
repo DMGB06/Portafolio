@@ -3,7 +3,6 @@
 import { useMemo, useRef } from "react";
 import { Titulo } from "../ui/Titulo";
 import { getProjects } from "@/data/portfolio";
-import Link from "next/link";
 import { GSAP_PREHIDE, REVEAL_ITEM, useScrollReveal } from "@/animations";
 import { ProjectsExplorer } from "../projects/ProjectsExplorer";
 import { DEFAULT_LOCALE, getDictionary, useTranslations } from "@/i18n";
@@ -17,7 +16,7 @@ const ProjectsSection = ({ isSection = true }: ProjectsSectionProps) => {
   const { t, locale, isReady } = useTranslations();
   const dict = isReady ? t : getDictionary(DEFAULT_LOCALE);
   const projects = useMemo(() => getProjects(locale), [locale]);
-  const projectList = isSection ? projects.slice(0, 3) : projects;
+  const projectList = isSection ? projects.slice(0, 4) : projects;
 
   useScrollReveal(sectionRef, { stagger: 0.12 });
 
@@ -32,16 +31,6 @@ const ProjectsSection = ({ isSection = true }: ProjectsSectionProps) => {
       </div>
 
       <ProjectsExplorer projects={projectList} variant={isSection ? "home" : "index"} />
-
-      {isSection && (
-        <Link
-          href="/projects"
-          {...{ [REVEAL_ITEM]: true }}
-          className={`flex w-full justify-end mt-4 ${GSAP_PREHIDE}`}
-        >
-          {dict.projects.allProjects}
-        </Link>
-      )}
     </section>
   );
 };

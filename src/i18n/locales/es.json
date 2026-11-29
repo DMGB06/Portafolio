@@ -5,6 +5,7 @@
   "nav": {
     "home": "inicio",
     "projects": "proyectos",
+    "experience": "experiencia",
     "aboutMe": "sobre-mí",
     "contacts": "contacto"
   },
@@ -31,10 +32,46 @@
   },
   "sections": {
     "projects": "Proyectos",
+    "experience": "Experiencia",
     "aboutMe": "Sobre mí",
     "skills": "Habilidades",
     "contacts": "Contacto",
     "contact": "Contacto"
+  },
+  "experience": {
+    "role": "Desarrollador de software",
+    "organization": "Municipalidad Distrital de Cerro Azul",
+    "department": "Oficina de Informática y Estadísticas",
+    "firstInternship": {
+      "label": "Prácticas I · 200 horas",
+      "period": "Abril – junio de 2026"
+    },
+    "secondInternship": {
+      "label": "Prácticas II",
+      "period": "Septiembre – noviembre de 2026"
+    },
+    "website": {
+      "title": "Sitio web institucional",
+      "stack": "Angular",
+      "description": ["Rediseñé el sitio web institucional de la municipalidad."],
+      "linkLabel": "Visitar el sitio de la municipalidad"
+    },
+    "busControl": {
+      "title": "BusControl QR",
+      "stack": "React Native · Expo",
+      "description": ["Desarrollé una app móvil para gestionar el transporte escolar, con flujos para conductores, asistentes, apoderados y coordinadores."],
+      "linkLabel": "Ver caso de estudio de BusControl"
+    },
+    "mesaDePartes": {
+      "title": "Mesa de Partes Virtual",
+      "stack": "Next.js · React · TypeScript · Supabase Auth · PostgreSQL",
+      "description": [
+        "Desarrollé el frontend y el backend del Sistema de Gestión y Consulta Digital de Expedientes de Mesa de Partes.",
+        "Implementé seis módulos (administración, registro, tramitación, búsqueda, consulta pública y exportación) con control de acceso por roles y trazabilidad de expedientes.",
+        "Validé el sistema con Docker: 235 pruebas generales aprobadas, 641 comprobaciones de base de datos y 38 comprobaciones de permisos por área. Documenté el desarrollo con manuales técnicos y de usuario."
+      ],
+      "linkLabel": "Ver caso de estudio de Mesa de Partes"
+    }
   },
   "projects": {
     "readMore": "Leer más ~~>",
@@ -128,6 +165,10 @@
       },
       "2": {
         "title": "TypingPro",
+        "screenshotAlts": [
+          "Práctica de mecanografía con filtros de texto, dificultad e idioma, e indicadores de velocidad, precisión y tiempo.",
+          "Formularios de registro e inicio de sesión de TypingPro con los campos vacíos."
+        ],
         "shortDescription": "Práctica de mecanografía con retos y ranking.",
         "description": "Plataforma web para practicar velocidad de escritura con textos por tipo, dificultad e idioma, cuentas de usuario y ranking global. Frontend en Next.js y backend en NestJS con Prisma.",
         "motivation": "Quería un proyecto que probara un stack separado en dos aplicaciones reales, un frontend en Next.js y una API en NestJS con su propia base de datos, autenticación y panel de administración, en vez de otro proyecto full-stack en un solo framework.",
@@ -198,8 +239,46 @@
         "screenshotAlts": [
           "Formulario ciudadano para presentar un trámite, con selección del tipo de solicitante.",
           "Bandeja municipal con expedientes por recibir, filtros y área de origen.",
-          "Ficha interna con la situación del expediente, acciones disponibles e historial de movimientos.",
-          "Resultado de la consulta ciudadana con el estado del trámite y su área actual."
+          "Ficha de un expediente de prueba con datos del solicitante ocultos, acciones disponibles e historial de movimientos.",
+          "Resultado de la consulta ciudadana con el flujo virtual, el estado del trámite y su área actual.",
+          "Panel de administración con el resumen de usuarios de prueba, áreas y correlativo de expedientes."
+        ],
+        "screenshotNote": "Los datos personales y los expedientes de las capturas son ficticios."
+      },
+      "4": {
+        "title": "Portal de Incidencias de San Luis",
+        "shortDescription": "Registro ciudadano y resolución municipal de incidencias.",
+        "description": "Como parte de un equipo de cuatro personas, desarrollé el formulario ciudadano y parte del flujo de resolución para la Municipalidad Distrital de San Luis. Gestioné la base de datos en Supabase y configuré políticas de acceso por área.",
+        "motivation": "El proyecto de Responsabilidad Social Universitaria de 2026 buscó facilitar que los vecinos de San Luis, Cañete, reportaran problemas como acumulación de basura o fallas de alumbrado. El personal municipal necesitaba recibir esos avisos, atenderlos y comunicar cómo se resolvieron.",
+        "overview": "El portal conecta el envío de un reporte ciudadano con su atención en el panel municipal. El vecino obtiene un ticket para consultar el estado y el personal puede registrar la solución aplicada. La aplicación web está desplegada en Vercel con el dominio de la municipalidad.",
+        "highlights": [
+          "Formulario de cuatro pasos para elegir la categoría, ubicar el problema en el mapa, adjuntar una foto y describir la incidencia.",
+          "Asignación inicial del área responsable según la categoría y seguimiento ciudadano por ticket.",
+          "Bandeja con incidencias pendientes, en proceso y resueltas, filtradas según el área del personal.",
+          "Cierre de la incidencia con foto o comentario sobre la solución e historial de cambios."
+        ],
+        "decisions": [
+          {
+            "title": "Formulario por etapas",
+            "text": "Implementé la validación por paso para que el vecino pueda completar el reporte desde el celular. La ubicación admite una dirección escrita o un punto en el mapa, y la evidencia se guarda en Supabase Storage."
+          },
+          {
+            "title": "Acceso por área en PostgreSQL",
+            "text": "Gestioné la base de datos en Supabase y agregué políticas de seguridad a nivel de fila (RLS) para aplicar las reglas de lectura y actualización según el área responsable."
+          },
+          {
+            "title": "Registrar cómo se resolvió la incidencia",
+            "text": "Desarrollé la parte del módulo administrativo que permite describir o fotografiar la solución antes de marcar la incidencia como resuelta. El sistema registra el cambio de estado en el historial de auditoría."
+          }
+        ],
+        "chapters": [],
+        "learnings": [],
+        "screenshotAlts": [
+          "Bandeja administrativa con tres incidencias ficticias en distintos estados.",
+          "Formulario de resolución con un comentario ficticio antes de marcar un ticket como resuelto.",
+          "Paso del formulario para adjuntar una foto como evidencia.",
+          "Selección de Limpieza Pública como categoría de un reporte ciudadano.",
+          "Vista móvil del paso de ubicación con mapa y una dirección de ejemplo."
         ]
       }
     },

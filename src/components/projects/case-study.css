@@ -395,6 +395,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.case-shot--wide {
+  grid-column: 1 / -1;
+}
+
 .case-shot img {
   display: block;
   width: 100%;

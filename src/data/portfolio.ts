@@ -72,7 +72,7 @@ export const skillCategories: Record<SkillCategoryKey, Skill[]> = {
 };
 
 /** Fixed project data (URLs, images, tech). Localized copy lives in i18n JSON. */
-type ProjectCatalogItem = Omit<Project, ProjectLocalizedFields | "screenshotAlts"> & {
+type ProjectCatalogItem = Omit<Project, ProjectLocalizedFields> & {
   /** Start second of each video chapter, same order as i18n chapters */
   chapterTimes?: number[];
 };
@@ -110,6 +110,10 @@ const projectCatalog: ProjectCatalogItem[] = [
       "/projects/typing-platform/cover.webp",
       "/projects/typing-platform/auth.webp",
     ],
+    originalScreenshotSizes: [
+      { width: 2560, height: 1280 },
+      { width: 2560, height: 1728 },
+    ],
     technologies: [
       { name: "Next.js" },
       { name: "NestJS" },
@@ -129,6 +133,14 @@ const projectCatalog: ProjectCatalogItem[] = [
       "/projects/mesa-de-partes/bandeja.webp",
       "/projects/mesa-de-partes/expediente.webp",
       "/projects/mesa-de-partes/seguimiento.webp",
+      "/projects/mesa-de-partes/administracion.webp",
+    ],
+    originalScreenshotSizes: [
+      { width: 2880, height: 1800 },
+      { width: 2880, height: 1800 },
+      { width: 2880, height: 1800 },
+      { width: 2880, height: 1708 },
+      { width: 2880, height: 1800 },
     ],
     technologies: [
       { name: "Next.js" },
@@ -138,6 +150,34 @@ const projectCatalog: ProjectCatalogItem[] = [
       { name: "Playwright" },
     ],
     platforms: "Web",
+  },
+  {
+    id: 4,
+    slug: "portal-incidencias",
+    type: "web",
+    images: [
+      "/projects/portal-incidencias/admin-bandeja-demo.webp",
+      "/projects/portal-incidencias/admin-resolver-demo.webp",
+      "/projects/portal-incidencias/reporte-evidencia.webp",
+      "/projects/portal-incidencias/reporte-categoria.webp",
+      "/projects/portal-incidencias/reporte-ubicacion-movil.webp",
+    ],
+    originalScreenshotSizes: [
+      { width: 1200, height: 565 },
+      { width: 512, height: 418 },
+      { width: 728, height: 712 },
+      { width: 728, height: 944 },
+      { width: 430, height: 948 },
+    ],
+    technologies: [
+      { name: "Next.js" },
+      { name: "Supabase" },
+      { name: "PostgreSQL" },
+      { name: "TypeScript" },
+      { name: "Leaflet" },
+    ],
+    platforms: "Web",
+    demo: "https://www.munisanluiscanete.gob.pe/incidencias",
   },
 ];
 
@@ -165,6 +205,7 @@ function hydrateProject(
     overview: text.overview,
     highlights: text.highlights,
     screenshotAlts: "screenshotAlts" in text ? text.screenshotAlts : undefined,
+    screenshotNote: "screenshotNote" in text ? text.screenshotNote : undefined,
     decisions: text.decisions,
     chapters: (text.chapters as { title: string; text: string }[]).map(
       (chapter, index) => ({

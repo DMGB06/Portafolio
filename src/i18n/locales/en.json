@@ -5,6 +5,7 @@
   "nav": {
     "home": "home",
     "projects": "projects",
+    "experience": "experience",
     "aboutMe": "about-me",
     "contacts": "contacts"
   },
@@ -31,10 +32,46 @@
   },
   "sections": {
     "projects": "Projects",
+    "experience": "Experience",
     "aboutMe": "About Me",
     "skills": "Skills",
     "contacts": "Contacts",
     "contact": "Contact"
+  },
+  "experience": {
+    "role": "Software Developer",
+    "organization": "Municipalidad Distrital de Cerro Azul",
+    "department": "IT and Statistics Office",
+    "firstInternship": {
+      "label": "Internship I · 200 hours",
+      "period": "April – June 2026"
+    },
+    "secondInternship": {
+      "label": "Internship II",
+      "period": "September – November 2026"
+    },
+    "website": {
+      "title": "Municipal website",
+      "stack": "Angular",
+      "description": ["I redesigned the municipality’s official website."],
+      "linkLabel": "Visit the municipal website"
+    },
+    "busControl": {
+      "title": "BusControl QR",
+      "stack": "React Native · Expo",
+      "description": ["I built a mobile app for managing school transportation, with workflows for drivers, attendants, guardians, and coordinators."],
+      "linkLabel": "View the BusControl case study"
+    },
+    "mesaDePartes": {
+      "title": "Mesa de Partes Virtual",
+      "stack": "Next.js · React · TypeScript · Supabase Auth · PostgreSQL",
+      "description": [
+        "I developed the frontend and backend of the municipality’s digital system for managing and looking up case records.",
+        "I implemented six modules (administration, intake, processing, search, public lookup, and export) with role-based access control and case tracking.",
+        "I validated the system using Docker: 235 general tests passed, with 641 database checks and 38 checks of department-level permissions. I documented the system in technical and user manuals."
+      ],
+      "linkLabel": "View the Mesa de Partes case study"
+    }
   },
   "projects": {
     "readMore": "Read more ~~>",
@@ -128,6 +165,10 @@
       },
       "2": {
         "title": "TypingPro",
+        "screenshotAlts": [
+          "Typing practice with text, difficulty, and language filters, plus speed, accuracy, and time indicators.",
+          "TypingPro registration and sign-in forms with empty fields."
+        ],
         "shortDescription": "Typing practice with challenges and rankings.",
         "description": "Web platform to practice typing speed with texts filterable by type, difficulty and language, user accounts, and a global leaderboard. Next.js frontend and NestJS/Prisma backend.",
         "motivation": "I wanted a project that exercised a stack split into two real applications, a Next.js frontend and a NestJS API with its own database, authentication, and admin panel, instead of another single-framework full-stack project.",
@@ -198,8 +239,46 @@
         "screenshotAlts": [
           "Public submission form with applicant type selection.",
           "Municipal inbox showing cases awaiting receipt, filters, and the originating department.",
-          "Internal case view with case status, available actions, and movement history.",
-          "Public lookup result showing the case status and current department."
+          "Sample case view with applicant details hidden, available actions, and movement history.",
+          "Public lookup result showing the submission workflow, case status, and current department.",
+          "Admin dashboard with an overview of test users, departments, and the next case number."
+        ],
+        "screenshotNote": "The personal details and case records shown in the screenshots are fictional."
+      },
+      "4": {
+        "title": "San Luis Incident Reporting Portal",
+        "shortDescription": "Public incident reporting and resolution by municipal staff.",
+        "description": "As part of a four-person team, I developed the public reporting form and part of the resolution workflow for the District Municipality of San Luis. I managed the Supabase database and configured department-based access policies.",
+        "motivation": "The 2026 University Social Responsibility project aimed to make it easier for residents of San Luis, Cañete, to report issues such as waste buildup or broken streetlights. Municipal staff needed a way to receive those reports, address them, and communicate how they were resolved.",
+        "overview": "The portal connects residents' reports with the municipal staff dashboard. Residents receive a tracking ticket, and staff can record how they resolved an incident. The web application is deployed on Vercel under the municipality's domain.",
+        "highlights": [
+          "Four-step form for selecting a category, locating the problem on a map, attaching a photo, and describing the incident.",
+          "Initial assignment to a department based on the category, with public tracking by ticket number.",
+          "Staff inbox with pending, in-progress, and resolved incidents, filtered by department.",
+          "Incident closure with a photo or comment describing the solution, plus a history of changes."
+        ],
+        "decisions": [
+          {
+            "title": "A step-by-step reporting form",
+            "text": "I implemented validation at each step so residents can complete the form on a phone. They can type an address or select a point on the map, and the photo is stored in Supabase Storage."
+          },
+          {
+            "title": "Department-based access in PostgreSQL",
+            "text": "I managed the Supabase database and added row-level security policies to apply read and update rules based on the department responsible for the incident."
+          },
+          {
+            "title": "Recording how an incident was resolved",
+            "text": "I developed the part of the staff interface that lets users describe or photograph the solution before marking an incident as resolved. The system records the status change in the audit history."
+          }
+        ],
+        "chapters": [],
+        "learnings": [],
+        "screenshotAlts": [
+          "Staff inbox showing three fictional incidents in different states.",
+          "Resolution form with a sample comment before marking a ticket as resolved.",
+          "Form step for attaching a photo as evidence.",
+          "Public Cleanup selected as the category for a resident's report.",
+          "Mobile location step with a map and a sample address."
         ]
       }
     },

@@ -6,6 +6,7 @@ import { DEFAULT_LOCALE, getDictionary, useTranslations } from "@/i18n";
 const NAV_LINKS = [
   { href: "/", key: "home" as const },
   { href: "/projects", key: "projects" as const },
+  { href: "/experience", key: "experience" as const },
   { href: "/about-me", key: "aboutMe" as const },
   { href: "/contact-me", key: "contact" as const },
 ];

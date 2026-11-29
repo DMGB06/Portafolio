@@ -99,6 +99,8 @@
 .personal-work-link { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--secondary-text)); }
 .personal-work-link:hover { text-decoration: underline; }
 #projects { scroll-margin-top: 6rem; }
+/* A translated layout can shift while the browser is scrolling to a deep link. */
+html:has(#experiencia:target) { scroll-behavior: auto; }
 .folio h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; font-weight: 550; }
 .folio a:focus-visible { outline: 2px solid rgb(var(--secondary)); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {

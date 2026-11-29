@@ -22,6 +22,9 @@ export interface Project {
   images: string[];
   /** Optional localized descriptions in the same order as the screenshots. */
   screenshotAlts?: string[];
+  screenshotNote?: string;
+  /** Dimensions for gallery assets served at their original aspect ratio without re-encoding. */
+  originalScreenshotSizes?: { width: number; height: number }[];
   /** Clip corto sin audio para la vista previa del listado */
   clip?: string;
   /** Video completo para el caso de estudio */
@@ -41,6 +44,8 @@ export type ProjectLocalizedFields =
   | "motivation"
   | "overview"
   | "highlights"
+  | "screenshotAlts"
+  | "screenshotNote"
   | "decisions"
   | "chapters"
   | "learnings";

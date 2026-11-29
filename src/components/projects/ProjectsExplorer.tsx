@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FiArrowRight } from "react-icons/fi";
 import { GSAP_PREHIDE, REVEAL_ITEM } from "@/animations";
 import type { Project } from "@/types";
 import { DEFAULT_LOCALE, fillTemplate, getDictionary, useTranslations } from "@/i18n";
@@ -143,9 +144,20 @@ export function ProjectsExplorer({
             ))}
           </div>
         )}
-        <p className="projects-index__hint">
-          <kbd>↑</kbd> <kbd>↓</kbd> {dict.projects.switchHint}
-        </p>
+        <div className="projects-index__footer">
+          <p className="projects-index__hint">
+            <kbd>↑</kbd> <kbd>↓</kbd> {dict.projects.switchHint}
+          </p>
+          {isHome && (
+            <Link
+              href="/projects"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary underline-offset-4 hover:underline"
+            >
+              {dict.projects.allProjects}
+              <FiArrowRight aria-hidden className="shrink-0" />
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className={`projects-stage ${GSAP_PREHIDE}`} {...{ [REVEAL_ITEM]: true }}>

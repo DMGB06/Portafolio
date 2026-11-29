@@ -211,26 +211,39 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
         <ul
           className={`case-shots case-shots--${project.type === "mobile" ? "mobile" : "web"}`}
         >
-          {project.images.map((image, index) => (
-            <li key={image} className="case-shot">
-              <Image
-                src={image}
-                alt={project.screenshotAlts?.[index] ?? fillTemplate(a11y.galleryScreenshot, {
-                  title: project.title,
-                  index: index + 1,
-                })}
-                width={project.type === "mobile" ? 406 : 1280}
-                height={project.type === "mobile" ? 912 : 681}
-                sizes={
-                  project.type === "mobile"
-                    ? "(max-width: 899px) 45vw, 200px"
-                    : "(max-width: 600px) 95vw, (max-width: 899px) 45vw, 440px"
-                }
-                loading="lazy"
-              />
-            </li>
-          ))}
+          {project.images.map((image, index) => {
+            const originalSize = project.originalScreenshotSizes?.[index];
+            const isWide = originalSize && originalSize.width >= originalSize.height * 2;
+
+            return (
+              <li key={image} className={isWide ? "case-shot case-shot--wide" : "case-shot"}>
+                <Image
+                  src={image}
+                  alt={project.screenshotAlts?.[index] ?? fillTemplate(a11y.galleryScreenshot, {
+                    title: project.title,
+                    index: index + 1,
+                  })}
+                  width={originalSize?.width ?? (project.type === "mobile" ? 406 : 1280)}
+                  height={originalSize?.height ?? (project.type === "mobile" ? 912 : 681)}
+                  style={originalSize ? {
+                    aspectRatio: `${originalSize.width} / ${originalSize.height}`,
+                    maxWidth: originalSize.width,
+                  } : undefined}
+                  unoptimized={Boolean(originalSize)}
+                  sizes={
+                    project.type === "mobile"
+                      ? "(max-width: 899px) 45vw, 200px"
+                      : "(max-width: 600px) 95vw, (max-width: 899px) 45vw, 440px"
+                  }
+                  loading="lazy"
+                />
+              </li>
+            );
+          })}
         </ul>
+        {project.screenshotNote && (
+          <p className="mt-3 text-sm text-muted">{project.screenshotNote}</p>
+        )}
       </CaseSection>
 
       <CaseSection id="overview" title={copy.sectionOverview}>

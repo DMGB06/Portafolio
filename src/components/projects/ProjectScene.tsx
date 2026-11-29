@@ -21,6 +21,7 @@ export function ProjectScene({ project, active, priority = false }: ProjectScene
   const { a11y } = isReady ? t : getDictionary(DEFAULT_LOCALE);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [first, second] = project.images;
+  const [firstSize, secondSize] = project.originalScreenshotSizes ?? [];
 
   // El clip solo corre si es el proyecto activo, esta a la vista y no hay reduced motion
   useEffect(() => {
@@ -50,6 +51,7 @@ export function ProjectScene({ project, active, priority = false }: ProjectScene
       alt={project.screenshotAlts?.[index] ?? fillTemplate(a11y.galleryScreenshot, { title: project.title, index: index + 1 })}
       fill
       sizes={sizes}
+      unoptimized={Boolean(project.originalScreenshotSizes?.[index])}
       priority={priority && index === 0}
       className="project-scene__img"
       draggable={false}
@@ -89,21 +91,27 @@ export function ProjectScene({ project, active, priority = false }: ProjectScene
         </div>
       ) : (
         <div className="project-scene__media">
-          <div className="project-scene__win project-scene__win--a">
+          <div className={`project-scene__win project-scene__win--a${firstSize ? " project-scene__win--intrinsic" : ""}`}>
             <div className="project-scene__winbar">
               <i /><i /><i />
               <span>{displayHost(project)}</span>
             </div>
-            <div className="project-scene__screen">
+            <div
+              className="project-scene__screen"
+              style={firstSize ? { aspectRatio: `${firstSize.width} / ${firstSize.height}` } : undefined}
+            >
               {first && shot(first, 0, "(max-width: 899px) 90vw, 520px")}
             </div>
           </div>
           {second && (
-            <div className="project-scene__win project-scene__win--b">
+            <div className={`project-scene__win project-scene__win--b${secondSize ? " project-scene__win--intrinsic" : ""}`}>
               <div className="project-scene__winbar">
                 <i /><i /><i />
               </div>
-              <div className="project-scene__screen">
+              <div
+                className="project-scene__screen"
+                style={secondSize ? { aspectRatio: `${secondSize.width} / ${secondSize.height}` } : undefined}
+              >
                 {shot(second, 1, "(max-width: 899px) 55vw, 320px")}
               </div>
             </div>

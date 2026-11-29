@@ -174,8 +174,18 @@
   gap: 0.5rem;
 }
 
+.projects-index__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin-top: 0.9rem;
+  padding-inline: 0.9rem 0.5rem;
+}
+
 .projects-index__hint {
-  margin: 0.9rem 0 0 0.9rem;
+  margin: 0;
   font-size: 0.7rem;
   color: rgb(var(--muted));
 }
@@ -349,6 +359,22 @@
   bottom: 2%;
   width: 50%;
   height: 44%;
+}
+
+.project-scene__win--intrinsic {
+  height: auto;
+}
+
+.project-scene__win--a.project-scene__win--intrinsic {
+  top: 12%;
+}
+
+.project-scene__win--b.project-scene__win--intrinsic {
+  bottom: 8%;
+}
+
+.project-scene__win--intrinsic .project-scene__screen {
+  flex: none;
 }
 
 .project-scene__winbar {
