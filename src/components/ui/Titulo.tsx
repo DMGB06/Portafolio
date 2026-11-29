@@ -15,7 +15,7 @@ export function Titulo({
 }: TituloProps) {
   return (
     <div
-      className={`w-full mb-4 lg:mt-10 md:mb-5 flex flex-row gap-4 items-center `}
+      className="mb-4 flex w-full flex-row items-center gap-4 md:mb-5"
     >
       {/* Título de la sección de habilidades */}
       <Heading

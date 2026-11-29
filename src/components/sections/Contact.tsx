@@ -18,7 +18,7 @@ const ContactSection = ({ isSection = true }: ContactSectionProps) => {
   useScrollReveal(sectionRef, { stagger: 0.15 });
 
   return (
-    <section ref={sectionRef} className="py-10">
+    <section ref={sectionRef}>
       <div {...{ [REVEAL_ITEM]: true }} className={GSAP_PREHIDE}>
         <Titulo
           text={dict.sections.contacts}

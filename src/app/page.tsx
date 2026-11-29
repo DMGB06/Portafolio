@@ -8,7 +8,7 @@ import "./portfolio.css";
 
 export default function Home() {
   return (
-    <div className="folio">
+    <div className="folio content-shell section-stack">
       <Hero />
       <ProjectsSection />
       <ExperienceSection />

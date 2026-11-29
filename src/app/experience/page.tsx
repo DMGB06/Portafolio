@@ -2,7 +2,7 @@ import ExperienceSection from "@/components/sections/Experience";
 
 export default function ExperiencePage() {
   return (
-    <div className="mx-auto max-w-6xl px-[clamp(1.25rem,4vw,3rem)]">
+    <div className="content-shell pt-10">
       <ExperienceSection isSection={false} />
     </div>
   );

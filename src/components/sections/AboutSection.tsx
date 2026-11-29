@@ -40,7 +40,7 @@ const AboutSection = ({
   };
 
   return (
-    <section ref={sectionRef} className="py-10" id="about-me">
+    <section ref={sectionRef} id="about-me">
       <Titulo
         text={dict.sections.aboutMe}
         isSection={isSection}

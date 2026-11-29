@@ -21,7 +21,7 @@ const ProjectsSection = ({ isSection = true }: ProjectsSectionProps) => {
   useScrollReveal(sectionRef, { stagger: 0.12 });
 
   return (
-    <section id={isSection ? "projects" : undefined} ref={sectionRef} className="py-10">
+    <section id={isSection ? "projects" : undefined} ref={sectionRef}>
       <div {...{ [REVEAL_ITEM]: true }} className={GSAP_PREHIDE}>
         <Titulo
           text={dict.sections.projects}

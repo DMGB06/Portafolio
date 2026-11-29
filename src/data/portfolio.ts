@@ -2,6 +2,8 @@ import type { Project, PersonalInfo, Skill, ProjectLocalizedFields } from "@/typ
 import type { Locale, Dictionary } from "@/i18n";
 import { getDictionary } from "@/i18n";
 import {
+  SiAmazonwebservices,
+  SiAngular,
   SiNextdotjs,
   SiTypescript,
   SiTailwindcss,
@@ -46,6 +48,7 @@ export const skillCategories: Record<SkillCategoryKey, Skill[]> = {
   frontend: [
     { name: "React", icon: SiReact, color: "#61DAFB" },
     { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
+    { name: "Angular", icon: SiAngular, color: "#DD0031" },
     { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4" },
   ],
   mobile: [
@@ -60,6 +63,7 @@ export const skillCategories: Record<SkillCategoryKey, Skill[]> = {
     { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
   ],
   devops: [
+    { name: "AWS", icon: SiAmazonwebservices, color: "#CC7A00" },
     { name: "Docker", icon: SiDocker, color: "#2496ED" },
     { name: "Kubernetes", icon: SiKubernetes, color: "#326CE5" },
     { name: "Git", icon: SiGit, color: "#F05032" },

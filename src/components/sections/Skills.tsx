@@ -22,7 +22,7 @@ const Skills = ({ isSection = true }: SkillsProps) => {
   useScrollReveal(sectionRef, { stagger: 0.1, threshold: 0.1 });
 
   return (
-    <section ref={sectionRef} className="py-2 md:py-10">
+    <section ref={sectionRef}>
       <div {...{ [REVEAL_ITEM]: true }} className={GSAP_PREHIDE}>
         <Titulo
           text={dict.sections.skills}

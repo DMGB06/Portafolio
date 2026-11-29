@@ -36,10 +36,8 @@ export default async function ProjectCasePage({ params }: ProjectCasePageProps) 
   const { slug } = await params;
 
   return (
-    <main className="min-h-screen">
-      <div className="max-w-6xl mx-auto px-2 md:px-10 pt-6 md:pt-10">
-        <ProjectCaseStudy key={slug} slug={slug} />
-      </div>
-    </main>
+    <div className="content-shell min-h-screen pt-6 md:pt-10">
+      <ProjectCaseStudy key={slug} slug={slug} />
+    </div>
   );
 }

@@ -21,7 +21,7 @@ export default function Projects() {
   const visible = projects.filter(project => filter === "all" || project.type === filter);
 
   return (
-    <section className="catalog">
+    <section className="catalog content-shell pt-10">
       <header className="catalog-header">
         <Titulo as="h1" text={t.sections.projects} isSection={false} className="max-w-1/2" />
         <div className="catalog-filters" role="group" aria-label={t.sections.projects}>

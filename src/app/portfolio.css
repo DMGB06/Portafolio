@@ -1,15 +1,10 @@
-.folio {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
-}
 .personal-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem);
   grid-template-areas: "title avatar" "bio avatar" "links avatar";
   align-items: center;
   gap: 1rem clamp(1.5rem, 5vw, 4rem);
-  margin-block: clamp(1rem, 4vw, 3rem) 1.5rem;
+  margin-block-start: clamp(1rem, 4vw, 3rem);
   padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
 }
 .personal-content { display: contents; }
@@ -101,7 +96,8 @@
 #projects { scroll-margin-top: 6rem; }
 /* A translated layout can shift while the browser is scrolling to a deep link. */
 html:has(#experiencia:target) { scroll-behavior: auto; }
-.folio h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; font-weight: 550; }
+.folio h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; font-weight: 550; }
+.personal-bio h2 { margin-bottom: 1rem; }
 .folio a:focus-visible { outline: 2px solid rgb(var(--secondary)); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .personal-hero .gsap-prehide { opacity: 1; visibility: visible; }

@@ -93,6 +93,19 @@
   border-color: rgb(var(--border));
 }
 
+.content-shell {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: clamp(3rem, 5vw, 4rem);
+}
+
 /* Interactive chrome (nav links, toggles) — follows theme tokens */
 .text-chrome {
   color: rgb(var(--muted));
