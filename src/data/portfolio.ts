@@ -154,6 +154,7 @@ const projectCatalog: ProjectCatalogItem[] = [
       { name: "Playwright" },
     ],
     platforms: "Web",
+    demo: "https://mesadepartes.odrena.dev/request",
   },
   {
     id: 4,
