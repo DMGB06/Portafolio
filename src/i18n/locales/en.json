@@ -52,7 +52,7 @@
     },
     "website": {
       "title": "Municipal website",
-      "stack": "Angular",
+      "stack": "Astro",
       "description": ["I redesigned the municipality’s official website."],
       "linkLabel": "Visit the municipal website"
     },

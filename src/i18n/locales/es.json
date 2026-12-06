@@ -52,7 +52,7 @@
     },
     "website": {
       "title": "Sitio web institucional",
-      "stack": "Angular",
+      "stack": "Astro",
       "description": ["Rediseñé el sitio web institucional de la municipalidad."],
       "linkLabel": "Visitar el sitio de la municipalidad"
     },

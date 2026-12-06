@@ -3,7 +3,7 @@ import type { Locale, Dictionary } from "@/i18n";
 import { getDictionary } from "@/i18n";
 import {
   SiAmazonwebservices,
-  SiAngular,
+  SiAstro,
   SiNextdotjs,
   SiTypescript,
   SiTailwindcss,
@@ -48,7 +48,7 @@ export const skillCategories: Record<SkillCategoryKey, Skill[]> = {
   frontend: [
     { name: "React", icon: SiReact, color: "#61DAFB" },
     { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
-    { name: "Angular", icon: SiAngular, color: "#DD0031" },
+    { name: "Astro", icon: SiAstro, color: "#BC52EE" },
     { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4" },
   ],
   mobile: [
